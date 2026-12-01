@@ -1,0 +1,31 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Machine learning artifacts
+models/*.joblib
+models/*.pkl
+
+# Generated datasets
+data/raw/*.csv
+data/processed/*.csv
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+
+# System
+.DS_Store
+
+# Testing
+.pytest_cache/
+.coverage
