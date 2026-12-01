@@ -45,7 +45,7 @@ def train_model(data_path=DATA_PATH):
         random_state=42,
         stratify=y,
     )
-
+ # Build a pipeline for scaling features and classifying network traffic.
     model = Pipeline([
         ("scaler", StandardScaler()),
         (
