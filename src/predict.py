@@ -16,15 +16,21 @@ def predict_traffic(
     dst_bytes,
     packet_count,
     failed_logins,
+    model_path=None,
 ):
     """Predict whether a network connection is an intrusion."""
 
-    if not MODEL_PATH.exists():
+    if model_path is None:
+        model_path = MODEL_PATH
+
+    model_path = Path(model_path)
+
+    if not model_path.exists():
         raise FileNotFoundError(
             "Model not found. Run: python -m src.train"
         )
 
-    model = joblib.load(MODEL_PATH)
+    model = joblib.load(model_path)
 
     sample = pd.DataFrame([{
         "duration": duration,
